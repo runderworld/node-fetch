@@ -2184,7 +2184,7 @@ describe('node-fetch', () => {
 		function lookupSpy(hostname, options, callback) {
 			families.push(options.family);
 
-			return lookup(hostname, {}, callback);
+			return lookup(hostname, {all: options.all}, callback);
 		}
 
 		const agent = new http.Agent({lookup: lookupSpy, family});
