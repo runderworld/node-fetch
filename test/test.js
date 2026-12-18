@@ -2160,7 +2160,7 @@ describe('node-fetch', () => {
 		const family = Symbol('family');
 		function lookupSpy(hostname, options, callback) {
 			families.push(options.family)
-			return lookup(hostname, {}, callback);
+			return lookup(hostname, { all: options.all }, callback);
 		}
 		const agent = http.Agent({ lookup: lookupSpy, family });
 		return fetch(url, { agent }).then(() => {
